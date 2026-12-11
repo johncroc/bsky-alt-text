@@ -1,0 +1,28 @@
+{
+  "manifest_version": 2,
+  "name": "Bluesky Alt Text",
+  "version": "0.1.0",
+  "description": "Writes alt text for images in the Bluesky composer with Claude when you click Post.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bsky-alt-text@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": ["storage", "https://api.anthropic.com/*"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://bsky.app/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
