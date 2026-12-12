@@ -54,3 +54,7 @@ without alt text.
 
 - Firefox 115 or later
 - An Anthropic API key (API usage is billed separately from a Claude subscription)
+
+## License
+
+MIT. See `LICENSE`.
