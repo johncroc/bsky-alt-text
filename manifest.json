@@ -6,18 +6,32 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "bsky-alt-text@local",
-      "strict_min_version": "115.0"
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
     }
   },
-  "permissions": ["storage", "https://api.anthropic.com/*"],
+  "permissions": [
+    "storage",
+    "https://api.anthropic.com/*"
+  ],
   "background": {
-    "scripts": ["background.js"],
+    "scripts": [
+      "background.js"
+    ],
     "persistent": false
   },
   "content_scripts": [
     {
-      "matches": ["https://bsky.app/*"],
-      "js": ["content.js"],
+      "matches": [
+        "https://bsky.app/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
